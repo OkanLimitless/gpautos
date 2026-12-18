@@ -20,6 +20,12 @@ import {
   webpageStructuredData,
 } from '@/lib/site-data'
 
+function regionTitle(city: string) {
+  return city === 'Eibergen'
+    ? "Autogarage voor Eibergen | GP Auto's in Lichtenvoorde"
+    : `Autogarage ${city} | VAG specialist in de Achterhoek`
+}
+
 interface CityPageProps {
   params: { city: string }
 }
@@ -36,7 +42,7 @@ export async function generateMetadata({
   const city = getCityBySlug(params.city)
   if (!city) return {}
 
-  const title = `Autogarage ${city.name} | VAG specialist in de Achterhoek`
+  const title = regionTitle(city.name)
   const description = city.metaDescription
 
   return {
@@ -62,7 +68,7 @@ export async function generateMetadata({
           url: '/og-image.png',
           width: 1200,
           height: 630,
-          alt: `GP Auto's in ${city.name}`,
+          alt: "Werkplaats van GP Auto's in Lichtenvoorde",
         },
       ],
     },
@@ -93,7 +99,7 @@ export default function CityPage({ params }: CityPageProps) {
     )
 
   const pagePath = `/regio/${city.slug}`
-  const pageTitle = `Autogarage ${city.name} | VAG specialist in de Achterhoek`
+  const pageTitle = regionTitle(city.name)
   const jsonLd = graphStructuredData([
     webpageStructuredData(pagePath, pageTitle, city.metaDescription),
     localBusinessStructuredData({
@@ -127,8 +133,8 @@ export default function CityPage({ params }: CityPageProps) {
           </>
         }
         description={`Uw onafhankelijke VAG-specialist in Lichtenvoorde. Voor automobilisten uit ${city.name} die persoonlijke aandacht, duidelijke diagnose en goed onderhoud waarderen.`}
-        image="/images/hero.jpeg"
-        imageAlt="Een monteur van GP Auto's aan het werk"
+        image="/images/werkplaats/monteur.webp"
+        imageAlt="Monteur aan het werk bij GP Auto's in Lichtenvoorde"
         breadcrumb={`Garage voor ${city.name}`}
         caption="ONZE WERKPLAATS / GALILEÏSTRAAT 5, LICHTENVOORDE"
       />

@@ -34,16 +34,8 @@ export default function BrandLanding({
           </>
         }
         description={`Van periodiek onderhoud tot die ene lastige storing. Bij GP Auto's krijgt uw ${brand.name} de aandacht van een onafhankelijke VAG-specialist. Met duidelijke uitleg en persoonlijk contact.`}
-        image={
-          slug === 'audi'
-            ? '/images/overgp.jpeg'
-            : '/images/gp-service-maintenance.png'
-        }
-        imageAlt={
-          slug === 'audi'
-            ? 'Een Audi wordt uitgelezen in de werkplaats'
-            : 'Onderhoud aan een motor in de werkplaats'
-        }
+        image={slug === 'audi' ? '/images/werkplaats/monteur.webp' : '/images/werkplaats/interieurfilter.webp'}
+        imageAlt={slug === 'audi' ? 'Monteur werkt aan een Audi' : 'Monteur controleert het interieurfilter'}
         breadcrumb={`${brand.name} specialist`}
         caption={`VAG-SPECIALIST / ${brand.name.toUpperCase()}`}
       />

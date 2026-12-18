@@ -1,6 +1,12 @@
 import Layout from '@/components/Layout'
 import { business } from '@/lib/site-data'
 
+export const metadata = {
+  title: "Privacyverklaring | GP Auto's Lichtenvoorde",
+  description: "Hoe GP Auto's uw persoonsgegevens verwerkt en hoe u contact met ons opneemt over uw gegevens.",
+  alternates: { canonical: '/privacyverklaring' },
+}
+
 export default function PrivacyPolicy() {
   return (
     <Layout>

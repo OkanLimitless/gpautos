@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { Archivo, Inter, JetBrains_Mono, Outfit } from 'next/font/google'
+import { Inter, Outfit } from 'next/font/google'
 import './globals.css'
-import { Toaster } from 'react-hot-toast'
 import Script from 'next/script'
 import {
   business,
@@ -14,14 +13,9 @@ import {
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
-// Homepage type: latin-ext is needed for the "Š" in Škoda; the width axis lets the headline run wide.
-const archivo = Archivo({ subsets: ['latin', 'latin-ext'], variable: '--font-archivo', axes: ['wdth'] })
-const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-mono' })
-
 export const metadata: Metadata = {
   title: "GP Auto's – Autogarage in Lichtenvoorde",
-  description:
-    'Autogarage in Lichtenvoorde voor onderhoud, diagnose, remmen en coderen voor alle merken. Uitsluitend op afspraak.',
+  description: business.description,
   applicationName: "GP Auto's",
   keywords: [
     'autogarage Lichtenvoorde',
@@ -40,8 +34,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   openGraph: {
     title: "GP Auto's – Autogarage in Lichtenvoorde",
-    description:
-      'Onderhoud, diagnose, remmen en coderen in Lichtenvoorde, voor alle merken. Uitsluitend op afspraak.',
+    description: business.description,
     url: site.url,
     siteName: "GP Auto's",
     images: [
@@ -58,8 +51,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: "GP Auto's – Autogarage in Lichtenvoorde",
-    description:
-      'Onderhoud, diagnose, remmen en coderen voor alle merken.',
+    description: business.description,
     images: ['/og-image.png'],
   },
   robots: {
@@ -100,12 +92,11 @@ export default function RootLayout({
   return (
     <html lang="nl">
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="theme-color" content="#F6F5F1" />
         {/* Keep local development and form checks out of live conversion reporting. */}
-        {process.env.NODE_ENV === 'production' && (
+        {process.env.NODE_ENV === 'production' && !process.env.GP_LOCAL_SMTP_PORT && (
           <>
             <Script
               src="https://www.googletagmanager.com/gtag/js?id=AW-697295426"
@@ -142,20 +133,8 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${outfit.variable} ${archivo.variable} ${mono.variable}`}>
+      <body className={`${inter.variable} ${outfit.variable}`}>
         {children}
-        <Toaster
-          position="bottom-center"
-          toastOptions={{
-            duration: 5000,
-            style: {
-              background: '#FFFFFF',
-              color: '#1A1A1A',
-              border: '1px solid #E5E7EB',
-              borderRadius: '12px',
-            },
-          }}
-        />
       </body>
     </html>
   )

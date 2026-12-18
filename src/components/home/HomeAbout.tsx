@@ -10,8 +10,8 @@ export default function HomeAbout() {
       <div className="lp-wrap lp-about-grid">
         <div className="lp-about-photo lp-rv">
           <Image
-            src="/images/overgp.jpeg"
-            alt="Monteur leest een Audi uit met een diagnosetablet in de werkplaats van GP Auto's"
+            src="/images/werkplaats/team.webp"
+            alt="De twee monteurs van GP Auto's in Lichtenvoorde"
             fill
             sizes="(min-width: 1024px) 45vw, 100vw"
           />
@@ -24,8 +24,7 @@ export default function HomeAbout() {
           </h2>
           <p className="lp-lede lp-rv" style={{ '--i': 2 } as CSSProperties}>
             GP Auto&apos;s is een onafhankelijke garage aan de {business.address.streetAddress} in {business.address.locality},
-            voor alle merken. We lezen uw auto uit met diagnoseapparatuur en werken uitsluitend op afspraak,
-            zodat er tijd is voor uw auto.
+            met extra ervaring in Audi, Volkswagen, SEAT, Škoda en Cupra. Rijdt u een ander merk? Geef uw kenteken en uw vraag door, dan bespreken we wat er voor uw auto mogelijk is.
           </p>
           <ul className="lp-mono lp-tags lp-rv" style={{ '--i': 3 } as CSSProperties}>
             {TAGS.map((tag) => <li key={tag}>{tag}</li>)}

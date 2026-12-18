@@ -11,7 +11,7 @@
     --bg-ink-soft: #30362e;
     --text: #232722;
     --text-secondary: #63675f;
-    --text-muted: #74786f;
+    --text-muted: #666b61;
     --text-on-ink: #f6f5f1;
     --text-on-ink-secondary: #c1c5bb;
     --text-on-ink-muted: #a6aea0;
@@ -98,6 +98,8 @@
     *,
     *::before,
     *::after {
+      animation-delay: 0s !important;
+      transition-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
@@ -156,7 +158,7 @@
     line-height: 1.08;
   }
   .text-soft {
-    color: #858b7f;
+    color: #666d60;
   }
   .section-lead {
     color: var(--text-secondary);
@@ -335,6 +337,7 @@
     color: var(--accent);
   }
   .header-actions {
+    min-width: 0;
     display: flex;
     align-items: center;
     gap: 27px;
@@ -937,7 +940,7 @@
     margin: 12px 0;
   }
   .contact-form-panel > p:not(.eyebrow),
-  .booking-card > p {
+  .booking-card > p:not(.eyebrow) {
     color: var(--text-secondary);
     font-size: 12px;
     line-height: 1.8;
@@ -974,34 +977,71 @@
     border-radius: 3px;
     font-size: 12px;
   }
-  .appointment-form input,
-  .appointment-form textarea,
-  .appointment-form button[type='button'] {
+  .appointment-form {
+    container-type: inline-size;
+    color: var(--text);
+  }
+  .appointment-form fieldset, .appointment-form input { min-width: 0; }
+  .appointment-form label, .appointment-form legend {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .appointment-form legend span, .appointment-form p, .appointment-form summary {
+    color: var(--text-secondary);
+    font-size: .9375rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  .appointment-form summary { cursor: pointer; padding-block: 11px; }
+  .form-intro { font-size: .9375rem; }
+  .form-intro a { display: inline-block; padding-block: 6px; }
+  .appointment-form input, .appointment-form textarea, .work-type {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    background: white;
+    color: var(--text);
+    border: 1px solid #808477;
     border-radius: 3px;
+    padding: 10px 12px;
+    font-size: 1rem;
+    line-height: 1.5;
   }
-  .appointment-form input,
-  .appointment-form textarea {
-    font-size: 16px;
-  }
-  .appointment-form label,
-  .appointment-form legend {
-    font-size: 11px;
-  }
+  .appointment-form input::placeholder, .appointment-form textarea::placeholder { color: var(--text-secondary); }
+  .appointment-form input[type=date] { appearance: none; margin-bottom: 8px; }
+  .work-types, .contact-fields { display: grid; gap: 10px; }
+  .work-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .appointment-form .work-type {
-    font-size: 11px;
-    font-weight: 500;
-    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-weight: 550;
+    font-size: .9375rem;
+    padding-inline: 2px;
   }
-  .appointment-form .license-plate {
-    border-radius: 3px;
-    border-color: #d3b445;
+  .work-type .icon { width: 16px; }
+  .work-type:hover { border-color: var(--accent); }
+  .work-type[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: white; }
+  @container (min-width: 490px) {
+    .work-types { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .contact-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   }
+  .appointment-form .license-plate { border-radius: 3px; border-color: #887325; }
   .appointment-form .license-plate > input {
     background: #f5d468;
+    border: none;
     border-radius: 0;
+    min-height: 52px;
     font-weight: 650;
     letter-spacing: 0.14em;
   }
+  .license-plate:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .appointment-form .field-error, .form-error { color: #a02d20; font-size: .9375rem; margin-top: 6px; }
+  .appointment-form [aria-invalid=true] { box-shadow: inset 0 0 0 2px #a02d20; }
+  .appointment-form button[type=submit] { font-size: 1rem; gap: 10px; }
   .appointment-form .license-plate > input::placeholder {
     color: #625726;
     font-size: 14px;
@@ -1300,6 +1340,12 @@
     border-radius: 3px;
     margin: 32px 0;
   }
+  .booking-section .booking-image {
+    aspect-ratio: 1.4;
+  }
+  .booking-section .booking-image img {
+    object-position: center 36%;
+  }
   .booking-image img {
     object-fit: cover;
   }
@@ -1311,12 +1357,6 @@
   }
   .booking-card form {
     margin-top: 25px;
-  }
-  .booking-note {
-    border-top: 1px solid var(--border);
-    padding-top: 20px;
-    margin-top: 28px;
-    font-size: 11px;
   }
   .ads-hero {
     padding: 55px 0 80px;
@@ -1375,33 +1415,6 @@
     margin-top: 22px;
     width: 100%;
   }
-}
-
-/* Date picker keeps the existing Dutch locale and booking behavior. */
-.react-datepicker-wrapper {
-  width: 100%;
-}
-.react-datepicker {
-  font-family: inherit !important;
-  border-color: var(--border) !important;
-  border-radius: 4px !important;
-}
-.react-datepicker__header {
-  background: var(--bg-alt) !important;
-  border-color: var(--border) !important;
-}
-.react-datepicker__day--selected,
-.react-datepicker__day--keyboard-selected {
-  background: var(--accent) !important;
-}
-.react-datepicker__navigation {
-  min-height: 32px;
-}
-.react-datepicker__input-container input {
-  width: 100%;
-}
-.react-datepicker-popper {
-  z-index: 20;
 }
 
 @media (min-width: 1500px) {
@@ -1489,6 +1502,7 @@
     align-items: center;
     justify-content: center;
     width: 44px;
+    flex-shrink: 0;
     height: 44px;
   }
   .menu-lines {
@@ -1752,7 +1766,7 @@
     width: 14px;
   }
   .menu-toggle {
-    width: 34px;
+    width: 44px;
   }
   .mobile-nav {
     top: 72px;
@@ -1798,7 +1812,7 @@
   }
   .hero-actions .btn-primary {
     padding: 14px 17px;
-    font-size: 11px;
+    font-size: .9375rem;
     gap: 22px;
   }
   .hero-text-link {
@@ -2287,4 +2301,62 @@
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
+}
+
+/* Shared contact actions and compact layouts */
+.header-whatsapp, .header-phone, .desktop-nav a, .btn-primary, .btn-secondary, .text-link {
+  font-size: .9375rem;
+}
+.header-whatsapp, .header-phone { align-content: center; min-height: 44px; font-weight: 600; }
+.header-whatsapp:hover, .header-phone:hover { color: var(--accent); }
+.header-phone { min-width: 44px; justify-content: center; }
+.mobile-phone { display: block; min-height: 44px; }
+.mobile-nav .mobile-book { font-size: clamp(1.4rem, 6vw, 1.875rem); }
+.booking-card h2 { margin-top: 0; }
+.booking-card > p:not(.eyebrow), .contact-form-panel > p:not(.eyebrow),
+.faq-list summary, .faq-list details > p, .detail-grid p, .check-list li, .related-card p,
+.booking-copy > p.section-lead, .page-hero .section-lead, .contact-copy > p.section-lead { font-size: 1rem; }
+.page-fact, .breadcrumbs, .footer-columns a, .footer-columns address, .footer-region,
+.footer-top > a:last-child, .mobile-cta a { font-size: .875rem; }
+.footer-columns a, .footer-region a { padding-block: 8px; }
+.footer-note, .footer-bottom, .footer-columns .eyebrow, .footer-region > span { font-size: .75rem; }
+.contact-grid > *, .footer-columns > *, .faq-grid > * { min-width: 0; }
+h1, h2, h3, .footer-columns, .text-link { overflow-wrap: anywhere; }
+.booking-copy .contact-phone, .contact-copy .contact-phone { display: flex; width: fit-content; }
+.form-success h3:focus-visible, .form-error:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (max-width: 960px) {
+  .booking-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .booking-section .booking-image { display: none; }
+  .booking-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 20px; margin-top: 8px; }
+  .booking-section .contact-phone { font-size: 1.125rem; gap: 8px; min-height: 44px; }
+  .booking-section .booking-copy .section-label { display: none; }
+  .booking-section .booking-copy .section-lead { line-height: 1.5; }
+  .booking-section .booking-grid { gap: 14px; }
+  .booking-section .booking-copy h1 { margin: 12px 0; }
+  .footer-columns { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .header-whatsapp { display: none; }
+  .page-hero .hero-actions { align-items: stretch; flex-direction: column; }
+  .page-hero .btn-secondary { font-size: .9375rem; }
+  .page-hero h1, .booking-copy h1 { font-size: clamp(2rem, 9.6vw, 2.9rem); }
+}
+@media (max-width: 639px) {
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .header-book { font-size: .8125rem; min-height: 44px; padding: 9px 10px; }
+  .header-book .icon { display: none; }
+  .header-inner { gap: 4px; padding-inline: 12px; }
+  .footer-columns a, .footer-region a { min-height: 44px; padding-block: 10px; }
+  .footer-region { gap: 0 18px; }
+  .mobile-cta .icon { width: 18px; }
+  .booking-section .breadcrumbs { margin-bottom: 10px; }
+  .booking-section { padding-top: 12px; }
+  .booking-card form { margin-top: 12px; }
+  .booking-card, .contact-form-panel { padding: 20px 14px; }
+}
+@media (max-width: 374px) {
+  .header-inner .brand-wordmark { display: none; }
+  .footer-columns { grid-template-columns: 1fr; }
+  .appointment-form .work-type { font-size: .875rem; }
+  .booking-actions { gap: 10px; }
 }

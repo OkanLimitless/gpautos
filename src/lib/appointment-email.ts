@@ -49,7 +49,7 @@ function formatDate(date: string | null | undefined) {
   if (!date) return ''
   const parsed = new Date(date)
   if (Number.isNaN(parsed.getTime())) return ''
-  // Pinned to Dutch time: the picker sends local midnight, which is the previous day in UTC.
+  // Keep the requested calendar day independent of the server timezone.
   return parsed.toLocaleDateString('nl-NL', {
     weekday: 'long',
     day: 'numeric',
@@ -89,10 +89,10 @@ export function buildAppointmentEmail(input: AppointmentEmailInput) {
   const isCallback = input.requestType === 'callback'
   const kenteken = clean(input.kenteken, 20).toUpperCase()
   const phone = clean(input.phone, 40)
-  const name = clean(input.name) && clean(input.name) !== 'Niet opgegeven' ? clean(input.name) : ''
-  const email = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(clean(input.email)) ? clean(input.email) : ''
+  const name = clean(input.name)
+  const email = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(clean(input.email, 254)) ? clean(input.email, 254) : ''
   const workType = clean(input.workType, 60)
-  const description = clean(input.description, 2000)
+  const description = clean(input.description, 3000)
   const date = formatDate(input.date)
 
   const title = isCallback ? 'Nieuw terugbelverzoek' : 'Nieuwe afspraakaanvraag'
@@ -111,7 +111,7 @@ export function buildAppointmentEmail(input: AppointmentEmailInput) {
 
   const rows = [
     workType ? row('Werkzaamheden', escapeHtml(workType)) : '',
-    !isCallback && date ? row('Gewenste datum', escapeHtml(date)) : '',
+    !isCallback && date ? row('Voorkeursdatum', escapeHtml(date)) : '',
     row('Telefoon', `<a href="tel:${escapeHtml(phone.replace(/[^\d+]/g, ''))}" style="color:${INK};font-weight:600;">${escapeHtml(phone)}</a>`),
     name ? row('Naam', escapeHtml(name)) : '',
     email ? row('E-mail', `<a href="mailto:${escapeHtml(email)}" style="color:${INK};">${escapeHtml(email)}</a>`) : '',
@@ -160,7 +160,7 @@ export function buildAppointmentEmail(input: AppointmentEmailInput) {
     '',
     `Kenteken: ${kenteken}`,
     workType && `Werkzaamheden: ${workType}`,
-    !isCallback && date && `Gewenste datum: ${date}`,
+    !isCallback && date && `Voorkeursdatum: ${date}`,
     `Telefoon: ${phone}`,
     name && `Naam: ${name}`,
     email && `E-mail: ${email}`,

@@ -1,59 +1,78 @@
+import { createHash } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 import { buildAppointmentEmail } from '@/lib/appointment-email'
+import { validateRequest } from '@/lib/appointment'
+
+// Coalesce concurrent submissions and brief retries on this server instance.
+// Cache a digest only. A failed delivery can be retried immediately.
+const deliveries = new Map<string, Promise<void>>()
+
+async function deliver(message: ReturnType<typeof buildAppointmentEmail>) {
+  const { EMAIL_USER, EMAIL_PASSWORD, EMAIL_RECIPIENT } = process.env
+  if (!EMAIL_USER || !EMAIL_PASSWORD || !EMAIL_RECIPIENT) throw new Error('Mail configuration missing')
+  const localPort = process.env.GP_LOCAL_SMTP_PORT
+  if (localPort && process.env.VERCEL) throw new Error('Local SMTP is only available offline')
+  const transport = localPort ? nodemailer.createTransport({
+    host: '127.0.0.1', port: Number(localPort), secure: false, ignoreTLS: true,
+  }) : nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user: EMAIL_USER, pass: EMAIL_PASSWORD },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  })
+  const result = await transport.sendMail({
+    from: { name: "GP Auto's website", address: EMAIL_USER },
+    to: EMAIL_RECIPIENT,
+    ...message,
+  })
+  if (!result.accepted.length) throw new Error('Mail not accepted')
+}
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json()
-    const { kenteken, name, email, phone, description, workType, date, requestType, ...rest } = body as Record<string, any>
-    const isCallbackRequest = requestType === 'callback'
+  const body = await request.json().catch(() => null)
+  const requestType = body?.requestType
+  if (requestType !== 'callback' && requestType !== 'appointment') {
+    return NextResponse.json({ error: 'Ongeldige aanvraag.' }, { status: 400 })
+  }
+  const callback = requestType === 'callback'
+  const read = (key: string) => typeof body[key] === 'string' ? body[key].trim() : ''
+  const fields = {
+    kenteken: read('kenteken').toUpperCase(),
+    phone: read('phone'),
+    name: read('name'),
+    email: callback ? '' : read('email'),
+    date: callback ? '' : read('date'),
+    description: read('description'),
+    workType: read('workType'),
+  }
+  const errors = validateRequest(fields, callback)
+  if (Object.keys(errors).length) {
+    return NextResponse.json({ errors }, { status: 400 })
+  }
 
-    if (!kenteken || !phone || (!isCallbackRequest && (!name || !email || !description || !date))) {
-      return NextResponse.json(
-        { error: isCallbackRequest ? 'Kenteken en telefoonnummer zijn verplicht' : 'Alle velden zijn verplicht' },
-        { status: 400 }
+  const key = createHash('sha256').update(JSON.stringify([requestType, fields])).digest('hex')
+  try {
+    let delivery = deliveries.get(key)
+    if (!delivery) {
+      const attribution = Object.fromEntries(
+        ['source', 'landingPage', 'utmSource', 'utmMedium', 'utmCampaign', 'utmTerm', 'utmContent', 'gclid']
+          .map((key) => [key, read(key)])
+      )
+      delivery = deliver(buildAppointmentEmail({ requestType, ...fields, attribution }))
+      deliveries.set(key, delivery)
+      delivery.then(
+        () => setTimeout(() => deliveries.delete(key), 60000).unref(),
+        () => deliveries.delete(key)
       )
     }
-
-    const attribution = Object.fromEntries(
-      Object.entries(rest).filter(([, value]) => typeof value === 'string' && value)
-    ) as Record<string, string>
-
-    const message = buildAppointmentEmail({
-      requestType: isCallbackRequest ? 'callback' : 'appointment',
-      kenteken,
-      phone,
-      name,
-      email,
-      workType,
-      description,
-      date,
-      attribution,
-    })
-
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.EMAIL_USER || 'okangalatasaray001@gmail.com',
-        pass: process.env.EMAIL_PASSWORD
-      }
-    })
-
-    await transporter.sendMail({
-      from: `"GP Auto's website" <${process.env.EMAIL_USER || 'okangalatasaray001@gmail.com'}>`,
-      to: process.env.EMAIL_RECIPIENT || 'okangalatasaray001@gmail.com',
-      replyTo: message.replyTo,
-      subject: message.subject,
-      text: message.text,
-      html: message.html,
-    })
-
+    await delivery
     return NextResponse.json({ success: true })
-  } catch (error) {
-    console.error('Error sending email:', error)
+  } catch {
     return NextResponse.json(
-      { error: 'Er is een fout opgetreden bij het versturen van de afspraak' },
-      { status: 500 }
+      { error: 'Versturen is niet gelukt. Probeer het opnieuw of bel ons.' },
+      { status: 502 }
     )
   }
 }

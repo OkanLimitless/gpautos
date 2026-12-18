@@ -10,9 +10,9 @@ import { Phone, ArrowUpRight } from '@/components/Icons'
 import { business } from '@/lib/site-data'
 
 export const metadata: Metadata = {
-  title: "Onderhoud of diagnose? Plan uw afspraak | GP Auto's",
+  title: "Onderhoud of diagnose? Laat u terugbellen | GP Auto's",
   description:
-    'VAG-specialist in Lichtenvoorde. Onderhoud, diagnose, remmen en coderen voor Audi, Volkswagen, SEAT, Škoda en Cupra. Vraag een afspraak aan.',
+    'VAG-specialist in Lichtenvoorde. Onderhoud, diagnose, remmen en coderen voor Audi, Volkswagen, SEAT, Škoda en Cupra. Laat u terugbellen.',
   robots: { index: false, follow: false },
   alternates: { canonical: '/' },
 }
@@ -40,11 +40,11 @@ export default function AdsLandingPage() {
             </p>
             <div className="booking-image">
               <Image
-                src="/images/gp-editorial-hero.png"
-                alt="Precisiewerk aan een Audi in de werkplaats"
+                src="/images/werkplaats/monteur.webp"
+                alt="Monteur werkt onder de motorkap van een Audi"
                 fill
                 priority
-                sizes="(min-width: 640px) 43vw, 100vw"
+                sizes="(min-width: 1320px) 490px, (min-width: 961px) 40vw, 100vw"
               />
             </div>
             <a href={`tel:${business.phone}`} className="contact-phone">
@@ -61,7 +61,7 @@ export default function AdsLandingPage() {
             <h2>Waar helpen we u mee?</h2>
             <p>
               Uw kenteken en telefoonnummer zijn genoeg. Wij bellen u terug om
-              samen een afspraak te plannen.
+              uw vraag te bespreken. Er is nog geen afspraak gemaakt.
             </p>
             <AppointmentForm variant="home" formId={null} />
             <a href={`tel:${business.phone}`} className="text-link mt-4">

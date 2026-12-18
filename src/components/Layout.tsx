@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { BookingLink, ServiceChoice } from './ServiceChoice'
 import Navigation from './Navigation'
 import MobileStickyCTA from './MobileStickyCTA'
 import BrandMark from './BrandMark'
@@ -10,14 +11,16 @@ import { cities, services, vagBrands } from '@/lib/seo-data'
 export default function Layout({
   children,
   minimal = false,
+  service = '',
 }: {
   children: ReactNode
   minimal?: boolean
+  service?: string
 }) {
   return (
-    <div className="site-shell">
+    <ServiceChoice key={service} initial={service}>
       <Navigation minimal={minimal} />
-      <main id="hoofdinhoud">{children}</main>
+      <main id="hoofdinhoud" tabIndex={-1}>{children}</main>
       <footer className="site-footer">
         <div className="container">
           <div className="footer-top">
@@ -40,6 +43,7 @@ export default function Layout({
                 {business.address.postalCode} {business.address.locality}
               </address>
               <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
+              <a href={business.whatsappUrl}>WhatsApp</a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
               <span className="footer-note">
                 <span className="status-dot" />
@@ -61,11 +65,11 @@ export default function Layout({
                   {b.name} specialist
                 </Link>
               ))}
-              <Link href="/afspraak">Cupra — neem contact op</Link>
+              <BookingLink>Cupra — neem contact op</BookingLink>
             </div>
             <div>
               <p className="eyebrow">HANDIG OM TE WETEN</p>
-              <Link href="/afspraak">Afspraak maken</Link>
+              <BookingLink>Afspraak aanvragen</BookingLink>
               <Link href="/kennisbank">Kennisbank</Link>
               <Link href="/#faq">Veelgestelde vragen</Link>
               <a
@@ -94,6 +98,6 @@ export default function Layout({
         </div>
       </footer>
       <MobileStickyCTA />
-    </div>
+    </ServiceChoice>
   )
 }
