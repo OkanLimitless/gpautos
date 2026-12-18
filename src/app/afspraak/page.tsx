@@ -6,10 +6,20 @@ import AppointmentForm from '@/components/AppointmentForm'
 import { Phone } from '@/components/Icons'
 import { business } from '@/lib/site-data'
 
+const title = "Afspraak aanvragen | GP Auto's Lichtenvoorde"
+const description = "Vraag onderhoud, diagnose of reparatie aan bij GP Auto's in Lichtenvoorde. Geef uw kenteken en voorkeursdatum door of neem contact op via telefoon of WhatsApp."
+
 export const metadata: Metadata = {
-  title: "Afspraak maken | GP Auto's Lichtenvoorde",
-  description:
-    "Vraag onderhoud, diagnose, remmen of coderen aan bij GP Auto's in Lichtenvoorde. Geef uw kenteken en voorkeursdatum door. Wij bevestigen uw afspraak persoonlijk.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: '/afspraak',
+    locale: 'nl_NL',
+    type: 'website',
+    images: ['/og-image.png'],
+  },
   alternates: { canonical: '/afspraak' },
 }
 
@@ -21,48 +31,33 @@ export default function AppointmentPage() {
           <nav className="breadcrumbs" aria-label="Broodkruimel">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Afspraak maken</span>
+            <span aria-current="page">Afspraak aanvragen</span>
           </nav>
           <div className="booking-grid">
             <div className="booking-copy">
-              <p className="eyebrow section-label">Afspraak maken</p>
-              <h1>
-                Goed geregeld.
-                <br />
-                <span className="text-soft">Begint hier.</span>
-              </h1>
+              <p className="eyebrow section-label">GP Auto&apos;s · Lichtenvoorde</p>
+              <h1>Afspraak aanvragen</h1>
               <p className="section-lead">
-                Vertel ons wat uw auto nodig heeft en geef een voorkeursdatum
-                door. Wij nemen contact op om de werkzaamheden en planning af te
-                stemmen.
+                Wij nemen contact met u op om het werk en de datum te bespreken. Uw afspraak staat pas vast na onze bevestiging.
               </p>
               <div className="booking-image">
                 <Image
-                  src="/images/gp-service-diagnose.png"
-                  alt="Een Audi wordt gecontroleerd met diagnoseapparatuur"
+                  src="/images/werkplaats/team.webp"
+                  alt="Het team van GP Auto's in Lichtenvoorde"
                   fill
-                  priority
-                  sizes="(min-width: 640px) 40vw, 100vw"
+                  sizes="(min-width: 1320px) 490px, (min-width: 961px) 40vw, 1px"
                 />
               </div>
-              <a href={`tel:${business.phone}`} className="contact-phone">
-                <Phone />
-                06 155 30 641
-              </a>
-              <p className="booking-note">
-                Liever alleen teruggebeld worden?{' '}
-                <Link href="/#contact" className="underline underline-offset-4">
-                  Laat uw nummer achter.
-                </Link>
-              </p>
+              <div className="booking-actions">
+                <a href={`tel:${business.phone}`} className="contact-phone">
+                  <Phone />
+                  06 155 30 641
+                </a>
+                <a className="text-link" href={business.whatsappUrl}>WhatsApp</a>
+              </div>
             </div>
             <div className="booking-card">
-              <p className="eyebrow section-label">Afspraakaanvraag</p>
-              <h2>Waar kunnen we u mee helpen?</h2>
-              <p>
-                Wij bevestigen de afspraak persoonlijk. Tot die tijd is de
-                gekozen datum een voorkeur.
-              </p>
+              <h2>Uw aanvraag</h2>
               <AppointmentForm
                 variant="embedded"
                 formId="afspraak-uitgebreid"

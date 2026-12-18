@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import AppointmentForm from './AppointmentForm'
 import { ArrowUpRight, Pin, Phone } from './Icons'
 import { business } from '@/lib/site-data'
@@ -22,6 +21,7 @@ export default function ContactSection() {
             <Phone />
             06 155 30 641
           </a>
+          <a className="text-link" href={business.whatsappUrl}>Stuur een WhatsApp-bericht <ArrowUpRight /></a>
           <a className="contact-email" href={`mailto:${business.email}`}>
             {business.email}
           </a>
@@ -50,15 +50,9 @@ export default function ContactSection() {
           <p className="eyebrow section-label">Terugbelverzoek</p>
           <h3>Wij bellen u terug.</h3>
           <p>
-            Een paar gegevens zijn genoeg. De afspraak stemmen we daarna
-            persoonlijk met u af.
+            Met een terugbelverzoek legt u nog geen datum vast.
           </p>
           <AppointmentForm variant="home" formId={null} />
-          <div className="mt-4 border-t border-[var(--border)] pt-3">
-            <Link href="/afspraak" className="text-link">
-              Liever direct een datum voorstellen? <ArrowUpRight />
-            </Link>
-          </div>
         </div>
       </div>
     </section>

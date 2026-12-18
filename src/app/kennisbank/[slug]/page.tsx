@@ -198,7 +198,7 @@ export default function KnowledgeArticlePage({
               door. We denken met u mee.
             </p>
             <Link href="/afspraak" className="btn-primary">
-              Plan uw afspraak <ArrowUpRight />
+              Afspraak aanvragen <ArrowUpRight />
             </Link>
             <a href={`tel:${business.phone}`} className="text-link mt-3">
               Of bel {business.phoneDisplay}

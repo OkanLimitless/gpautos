@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { BookingLink } from './ServiceChoice'
 import { ArrowUpRight } from './Icons'
 
 const steps = [
@@ -28,9 +28,9 @@ export default function ProcessSection() {
               <span>Van begin tot eind.</span>
             </h2>
           </div>
-          <Link href="/afspraak" className="btn-ghost">
+          <BookingLink className="btn-ghost">
             Laten we kennismaken <ArrowUpRight />
-          </Link>
+          </BookingLink>
         </div>
         <div className="process-steps">
           {steps.map(([title, text], i) => (

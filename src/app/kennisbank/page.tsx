@@ -64,8 +64,8 @@ export default function KnowledgeBasePage() {
           </>
         }
         description="Praktische uitleg over onderhoud en storingen. Zodat u weet waar u op kunt letten en met een duidelijk verhaal naar de garage gaat."
-        image="/images/overgp.jpeg"
-        imageAlt="Diagnoseapparatuur in het interieur van een Audi"
+        image="/images/werkplaats/interieurfilter.webp"
+        imageAlt="Monteur controleert het interieurfilter van een Volkswagen"
         breadcrumb="Kennisbank"
       />
       <section className="section detail-section">

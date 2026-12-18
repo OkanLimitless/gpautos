@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import Image from 'next/image'
+import { BookingLink } from './ServiceChoice'
 import Link from 'next/link'
 import { ArrowUpRight, Check, Phone } from './Icons'
 import { business } from '@/lib/site-data'
@@ -37,9 +38,9 @@ export function PageHero({
             <h1>{title}</h1>
             <p className="section-lead">{description}</p>
             <div className="hero-actions">
-              <Link href="/afspraak" className="btn-primary">
-                Plan uw afspraak <ArrowUpRight />
-              </Link>
+              <BookingLink className="btn-primary">
+                Afspraak aanvragen <ArrowUpRight />
+              </BookingLink>
               <a href={`tel:${business.phone}`} className="btn-secondary">
                 <Phone />
                 Bel direct
@@ -56,7 +57,7 @@ export function PageHero({
               alt={imageAlt}
               fill
               priority
-              sizes="(min-width: 640px) 48vw, 100vw"
+              sizes="(min-width: 1320px) 575px, (min-width: 640px) 48vw, 100vw"
             />
             <div className="page-caption">
               {caption ?? "GP AUTO'S / AANDACHT VOOR ELK DETAIL"}
@@ -97,7 +98,9 @@ export function ServiceCards({ items }: { items: Service[] }) {
               src={serviceVisuals[s.slug].image}
               alt={serviceVisuals[s.slug].alt}
               fill
-              sizes="(min-width: 640px) 33vw, 100vw"
+              sizes={items.length === 4
+                ? '(min-width: 1320px) 606px, (min-width: 640px) 48vw, 100vw'
+                : '(min-width: 1320px) 396px, (min-width: 640px) 33vw, 100vw'}
             />
           </div>
           <h3>

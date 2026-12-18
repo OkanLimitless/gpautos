@@ -6,10 +6,7 @@ import { useEffect } from 'react'
 export default function RevealObserver() {
   useEffect(() => {
     const items = Array.from(document.querySelectorAll<HTMLElement>('.lp-rv'))
-    if (!('IntersectionObserver' in window)) {
-      items.forEach((el) => el.classList.add('lp-in'))
-      return
-    }
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -21,7 +18,10 @@ export default function RevealObserver() {
       },
       { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
     )
-    items.forEach((el) => io.observe(el))
+    items.forEach((el) => {
+      if (el.getBoundingClientRect().top >= window.innerHeight) el.classList.add('lp-waiting')
+      io.observe(el)
+    })
     return () => io.disconnect()
   }, [])
   return null

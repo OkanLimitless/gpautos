@@ -5,7 +5,7 @@ const SERVICES = [
   { slug: 'onderhoud-service', title: 'Onderhoud', text: 'Onderhoud volgens het fabrieksschema van uw model.' },
   { slug: 'diagnose-storing', title: 'Diagnose en storingen', text: 'Foutcodes uitlezen en de oorzaak vinden.' },
   { slug: 'remmen-wielophanging', title: 'Remmen en wielophanging', text: 'Remschijven, remblokken, schokdempers en veren.' },
-  { slug: 'software-chiptuning', title: 'Coderen', text: 'Instellingen en functies aanpassen met VCDS.' },
+  { slug: 'software-chiptuning', title: 'Coderen', text: 'Functies aanpassen met VCDS bij geschikte modellen van de Volkswagen-groep.' },
 ]
 
 export default function HomeServices() {

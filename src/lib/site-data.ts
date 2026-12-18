@@ -12,11 +12,14 @@ export const site = {
   logo: '/logo.png',
 } as const
 
+const phone = '+31615530641'
+
 export const business = {
   name: "GP Auto's",
   description:
-    'Autogarage in Lichtenvoorde voor onderhoud, diagnose, reparatie, remmen en coderen voor Audi, Volkswagen, SEAT en Škoda.',
-  phone: '+31615530641',
+    'Autogarage in Lichtenvoorde voor onderhoud, diagnose en reparatie op afspraak. Alle merken welkom. Specialist in Audi, Volkswagen, SEAT, Škoda en Cupra.',
+  phone,
+  whatsappUrl: `https://wa.me/${phone.slice(1)}`,
   phoneDisplay: '+31 6 155 30 641',
   email: 'info@gpautos.nl',
   priceRange: '$$',

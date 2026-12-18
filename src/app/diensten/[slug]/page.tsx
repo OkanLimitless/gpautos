@@ -5,6 +5,7 @@ import { PageHero, CheckList, ServiceCards } from '@/components/LandingSections'
 import FaqSection from '@/components/FaqSection'
 import ContactSection from '@/components/ContactSection'
 import TrustBar from '@/components/TrustBar'
+import { serviceTypes } from '@/lib/appointment'
 import { serviceVisuals } from '@/lib/landing-data'
 import { services, getServiceBySlug } from '@/lib/seo-data'
 import {
@@ -115,8 +116,9 @@ export default function ServicePage({ params }: ServicePageProps) {
   ])
 
   const visual = serviceVisuals[service.slug]
+  const workType = serviceTypes[service.slug]
   return (
-    <Layout>
+    <Layout service={workType}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}

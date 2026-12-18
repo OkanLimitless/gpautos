@@ -3,19 +3,28 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { appointmentHref } from '@/lib/appointment'
+import { useServiceChoice } from './ServiceChoice'
 import BrandMark from './BrandMark'
 import { ArrowUpRight, Phone } from './Icons'
 import { business } from '@/lib/site-data'
 
-const links = [
+const navItems = [
   ['Diensten', '/#diensten'],
   ['Over ons', '/#over-ons'],
   ['Contact', '/#contact'],
 ]
 
-export default function Navigation({ minimal = false }: { minimal?: boolean }) {
+export default function Navigation({ minimal }: { minimal: boolean }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  const { workType, initial } = useServiceChoice()
+  const bookingHref = pathname === '/afspraak' ? '#afspraak-uitgebreid' : appointmentHref(workType)
+  const links = navItems.map(([label, href]) => {
+    if (href !== '/#contact') return [label, href]
+    if (initial) return [label, '#contact']
+    return [label, workType ? `/?dienst=${workType}#contact` : href]
+  })
   const panel = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
 
@@ -80,15 +89,16 @@ export default function Navigation({ minimal = false }: { minimal?: boolean }) {
           </nav>
         )}
         <div className="header-actions">
-          <a href={`tel:${business.phone}`} className="header-phone">
+          <a href={`tel:${business.phone}`} className="header-phone" aria-label="Bel 06 155 30 641">
             <Phone />
             <span>06 155 30 641</span>
           </a>
+          <a className="header-whatsapp" href={business.whatsappUrl}>WhatsApp</a>
           <Link
-            href={minimal ? '#afspraak' : '/afspraak'}
+            href={minimal ? '#afspraak' : bookingHref}
             className="btn-primary header-book"
           >
-            Afspraak maken <ArrowUpRight />
+            {minimal ? 'Bel mij terug' : 'Afspraak aanvragen'} <ArrowUpRight />
           </Link>
           {!minimal && (
             <button
@@ -123,17 +133,18 @@ export default function Navigation({ minimal = false }: { minimal?: boolean }) {
               </Link>
             ))}
             <Link
-              href="/afspraak"
+              href={bookingHref}
               className="mobile-book"
               onClick={() => setOpen(false)}
             >
-              Afspraak maken <ArrowUpRight />
+              Afspraak aanvragen <ArrowUpRight />
             </Link>
           </nav>
           <p className="eyebrow">LICHTENVOORDE · UITSLUITEND OP AFSPRAAK</p>
           <a href={`tel:${business.phone}`} className="mobile-phone">
             {business.phoneDisplay}
           </a>
+          <a className="mobile-phone" href={business.whatsappUrl}>WhatsApp</a>
         </div>
       )}
     </header>
