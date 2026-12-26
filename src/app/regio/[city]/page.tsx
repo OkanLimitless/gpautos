@@ -6,7 +6,7 @@ import { PageHero, CheckList, ServiceCards } from '@/components/LandingSections'
 import FaqSection from '@/components/FaqSection'
 import ContactSection from '@/components/ContactSection'
 import TrustBar from '@/components/TrustBar'
-import { ArrowUpRight, Pin } from '@/components/Icons'
+import { Pin } from '@/components/Icons'
 import { cities, getCityBySlug, getServiceBySlug } from '@/lib/seo-data'
 import {
   breadcrumbStructuredData,
@@ -124,29 +124,18 @@ export default function CityPage({ params }: CityPageProps) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHero
-        eyebrow={`Autogarage voor ${city.name} en omgeving`}
-        title={
-          <>
-            {city.slug === 'lichtenvoorde' ? 'Thuis in' : 'Dichtbij'}{' '}
-            {city.name}.<br />
-            <span className="text-soft">Dicht bij uw auto.</span>
-          </>
-        }
+        title={`Autogarage voor ${city.name} en omgeving`}
         description={`Uw onafhankelijke VAG-specialist in Lichtenvoorde. Voor automobilisten uit ${city.name} die persoonlijke aandacht, duidelijke diagnose en goed onderhoud waarderen.`}
         image="/images/werkplaats/monteur.webp"
         imageAlt="Monteur aan het werk bij GP Auto's in Lichtenvoorde"
         breadcrumb={`Garage voor ${city.name}`}
-        caption="ONZE WERKPLAATS / GALILEÏSTRAAT 5, LICHTENVOORDE"
       />
       <TrustBar />
       <section className="section detail-section">
         <div className="container detail-grid">
           <div>
-            <p className="eyebrow section-label">Garage in de Achterhoek</p>
             <h2>
-              Een vertrouwd adres.
-              <br />
-              Ook vanuit {city.name}.
+              {city.slug === 'lichtenvoorde' ? 'Uw garage in de buurt' : `Vanuit ${city.name} naar onze garage`}
             </h2>
             <p>{city.intro}</p>
           </div>
@@ -157,8 +146,7 @@ export default function CityPage({ params }: CityPageProps) {
         <div className="container">
           <div className="section-intro">
             <div>
-              <p className="eyebrow section-label">Diensten</p>
-              <h2 className="section-heading">Goed voor uw auto.</h2>
+              <h2 className="section-heading">Wat we doen</h2>
             </div>
             <p className="section-lead">
               Onderhoud, diagnose en reparatie voor Audi, Volkswagen, SEAT,
@@ -171,11 +159,8 @@ export default function CityPage({ params }: CityPageProps) {
       <section className="section">
         <div className="container detail-grid">
           <div>
-            <p className="eyebrow section-label">Bereikbaarheid</p>
             <h2>
-              We zien u graag
-              <br />
-              in Lichtenvoorde.
+              Zo vindt u ons
             </h2>
             <p>{city.routeTip}</p>
             <p className="mt-4">
@@ -195,7 +180,7 @@ export default function CityPage({ params }: CityPageProps) {
               rel="noopener noreferrer"
               className="btn-ink"
             >
-              Plan uw route <ArrowUpRight />
+              Plan uw route
               <span className="sr-only"> (nieuw tabblad)</span>
             </a>
           </div>
@@ -205,11 +190,10 @@ export default function CityPage({ params }: CityPageProps) {
       <ContactSection />
       <section className="section-tight">
         <div className="container">
-          <p className="eyebrow section-label">In de buurt</p>
           <div className="city-links">
             {nearbyCities.map((nearby) => (
               <Link key={nearby.slug} href={`/regio/${nearby.slug}`}>
-                {nearby.name} ↗
+                {nearby.name}
               </Link>
             ))}
           </div>

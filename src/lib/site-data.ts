@@ -17,7 +17,7 @@ const phone = '+31615530641'
 export const business = {
   name: "GP Auto's",
   description:
-    'Autogarage in Lichtenvoorde voor onderhoud, diagnose en reparatie op afspraak. Alle merken welkom. Specialist in Audi, Volkswagen, SEAT, Škoda en Cupra.',
+    'Autogarage in Lichtenvoorde voor APK, onderhoud, diagnose en reparatie op afspraak. Alle merken welkom. Specialist in Audi, Volkswagen, SEAT, Škoda en Cupra.',
   phone,
   whatsappUrl: `https://wa.me/${phone.slice(1)}`,
   phoneDisplay: '+31 6 155 30 641',
@@ -32,11 +32,13 @@ export const business = {
     country: 'NL',
   },
   geo: {
-    latitude: 51.988019,
-    longitude: 6.561491,
+    // Matches the pin of the Google Business Profile.
+    latitude: 51.9898515,
+    longitude: 6.5836128,
   },
   googleBusinessProfileUrl,
-  googleReviewCount: 19,
+  /** Checked on Google on 2026-12-25. Update together with googleRating. */
+  googleReviewCount: 24,
   instagramUrl,
   directionsUrl:
     'https://www.google.com/maps/dir/?api=1&destination=Galile%C3%AFstraat+5%2C+7131+PE+Lichtenvoorde',
@@ -70,6 +72,7 @@ export const business = {
   credentials: ['RDW erkend bedrijf'],
   googleRating: 5,
   serviceTypes: [
+    'APK-keuring',
     'auto onderhoud',
     'storingsdiagnose',
     'auto reparatie',

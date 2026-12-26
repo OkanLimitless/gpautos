@@ -20,7 +20,7 @@ const NEARBY = dutchList(
 
 /**
  * Home FAQ copy. Every answer is grounded in verified business facts — no prices,
- * openingstijden, doorlooptijden of garanties. Exported so the page can build
+ * doorlooptijden of garanties. Exported so the page can build
  * FAQPage JSON-LD from exactly the same strings the visitor reads.
  */
 export const featuredFaqs: FaqItem[] = [
@@ -34,13 +34,18 @@ export const featuredFaqs: FaqItem[] = [
       'Met VCDS/VAG-COM passen wij instellingen in de regelapparatuur aan of activeren wij comfortfuncties. Het gaat alleen om functies die technisch bij uw uitvoering passen; wij doen geen vermogenssoftware of tuning.',
   },
   {
-    question: 'Kan ik zonder afspraak langskomen?',
+    question: 'Doen jullie ook APK?',
     answer:
-      'Nee, wij werken uitsluitend op afspraak. Zo staat er tijd en ruimte in de werkplaats voor uw auto gereserveerd wanneer u komt.',
+      'Ja, voor alle merken en op afspraak. U kunt de APK combineren met onderhoud. Geef uw kenteken door, dan plannen we samen een moment.',
+  },
+  {
+    question: 'Wat zijn jullie openingstijden?',
+    answer:
+      'Wij hebben geen vaste openingstijden, omdat we op afspraak werken. Bel, app of vul het formulier in, dan zoeken we samen een moment dat u uitkomt. Zo is er tijd voor u en uw auto als u komt.',
   },
   {
     question: 'Hoe maak ik een afspraak?',
-    answer: `Bel ${business.phoneDisplay}, stuur een WhatsApp-bericht of vraag online een afspraak aan met een voorkeursdatum. Die datum staat pas vast na onze bevestiging. Wilt u eerst overleggen? Voor een terugbelverzoek zijn uw kenteken en telefoonnummer voldoende.`,
+    answer: `Bel ${business.phoneDisplay}, stuur een WhatsApp-bericht of vraag online een afspraak aan met een voorkeursdatum. Die datum staat pas vast na onze bevestiging. Wilt u eerst overleggen? Voor een terugbelverzoek zijn uw kenteken en telefoonnummer voldoende. Wij bellen u dezelfde dag terug.`,
   },
 ]
 

@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import Link from 'next/link'
 import { useServiceChoice } from './ServiceChoice'
-import { ArrowUpRight, Check } from './Icons'
+import { Check } from './Icons'
 import { business } from '@/lib/site-data'
 import {
   appointmentHref, tomorrow, validateRequest, workTypes,
@@ -25,7 +25,7 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
   const prefix = useId()
   const id = (field: string) => `${prefix}-${field}`
   const [form, setForm] = useState(EMPTY_FORM)
-  const { workType, setWorkType, initial } = useServiceChoice()
+  const { workType, setWorkType, initial, kenteken } = useServiceChoice()
   const [minDate, setMinDate] = useState('')
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -40,6 +40,10 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
   useEffect(() => {
     setMinDate(tomorrow())
   }, [])
+
+  useEffect(() => {
+    if (kenteken) setForm((current) => ({ ...current, kenteken }))
+  }, [kenteken])
 
   useEffect(() => {
     if (submitted) successHeading.current?.focus()
@@ -128,17 +132,6 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
       sending.current = false
       setLoading(false)
     }
-
-    const analytics = window as Window & {
-      dataLayer?: Record<string, string>[]
-      gtag_report_conversion?: () => void
-    }
-    analytics.dataLayer?.push({
-      event: 'lead_submit',
-      form: source === 'ads-landing' ? 'ads_landing' : callback ? 'homepage_callback' : 'appointment_page',
-      source,
-    })
-    analytics.gtag_report_conversion?.()
   }
 
   if (submitted) {
@@ -149,7 +142,7 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
           {callback ? 'We hebben uw terugbelverzoek ontvangen.' : 'We hebben uw aanvraag ontvangen.'}
         </h3>
         <p>
-          {callback ? 'Wij bellen u terug om uw vraag te bespreken. Er is nog geen afspraak gemaakt.' :
+          {callback ? 'Wij bellen u dezelfde dag terug om uw vraag te bespreken. Er is nog geen afspraak gemaakt.' :
             `Uw voorkeur is ${new Date(form.date).toLocaleDateString('nl-NL', {
               dateStyle: 'long', timeZone: 'Europe/Amsterdam',
             })}. Wij nemen contact met u op. Uw afspraak is pas definitief na onze bevestiging.`}
@@ -160,7 +153,7 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
           setWorkType(initial)
           requestAnimationFrame(() => document.getElementById(id('kenteken'))?.focus())
         }}>
-          Nog een verzoek doen <ArrowUpRight />
+          Nog een verzoek doen
         </button>
       </div>
     )
@@ -175,8 +168,10 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
   )
   const descriptionField = (
     <div>
-      <label htmlFor={id('description')}>{callback ? 'Uw vraag of klacht' : 'Wat wilt u laten doen?'}</label>
-      <textarea {...field('description')} rows={3} required={!callback} maxLength={3000}
+      <label htmlFor={id('description')}>
+        {callback ? 'Uw vraag of klacht' : <>Wat wilt u laten doen? <span>(optioneel)</span></>}
+      </label>
+      <textarea {...field('description')} rows={3} maxLength={3000}
         placeholder="Bijvoorbeeld een onderhoudsbeurt of een lampje op het dashboard" />
       {warning('description')}
     </div>
@@ -186,8 +181,8 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
     <form aria-label={callback ? 'Terugbelverzoek' : 'Afspraak aanvragen'} ref={formRef} id={formId ?? undefined} method="post" onSubmit={submit} noValidate
       className="appointment-form space-y-5" aria-busy={loading}>
       <div className="form-intro">
-        <p>{callback ? 'Alleen uw kenteken en telefoonnummer zijn verplicht.' :
-          'Vul alle velden in. Alleen de dienst is optioneel.'}</p>
+        <p>{callback ? 'Uw kenteken en telefoonnummer zijn genoeg. Wij bellen u dezelfde dag terug.' :
+          'Uw kenteken, telefoonnummer, naam en voorkeursdatum zijn genoeg.'}</p>
         <Link className="underline underline-offset-4"
           href={callback ? appointmentHref(workType) : `/${workType ? '?dienst=' + workType : ''}#afspraak`}>
           {callback ? 'Afspraak aanvragen met voorkeursdatum' : 'Liever alleen teruggebeld worden?'}
@@ -211,7 +206,6 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
           <label htmlFor={id('kenteken')}>Kenteken</label>
           <div className="license-plate flex overflow-hidden border">
             <div aria-hidden="true" className="flex w-10 shrink-0 flex-col items-center justify-center bg-[#274c9a] text-white">
-              <span className="text-[10px] text-[#ffe373]">✦</span>
               <span className="text-xs font-semibold">NL</span>
             </div>
             <input {...field('kenteken')} required maxLength={15} autoCapitalize="characters"
@@ -235,15 +229,15 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
         ) : (
           <>
             <div>
-              <label htmlFor={id('email')}>E-mailadres</label>
-              <input {...field('email')} autoComplete="email" type="email" required maxLength={254} />
-              {warning('email')}
-            </div>
-            <div>
               <label htmlFor={id('date')}>Voorkeursdatum</label>
               <input {...field('date')} type="date" required min={minDate} onFocus={() => setMinDate(tomorrow())} />
               {warning('date')}
               <p id={id('date-help')}>Kies een dag vanaf morgen. Uw afspraak is pas definitief als wij de datum en tijd bevestigen.</p>
+            </div>
+            <div>
+              <label htmlFor={id('email')}>E-mailadres <span>(optioneel)</span></label>
+              <input {...field('email')} autoComplete="email" type="email" maxLength={254} />
+              {warning('email')}
             </div>
             {descriptionField}
           </>
@@ -257,9 +251,8 @@ export default function AppointmentForm({ variant, formId }: AppointmentFormProp
           {error}{' '}<a className="underline" href={`tel:${business.phone}`}>Bel {business.phoneDisplay}</a>
         </div>
       )}
-      <button className="btn-primary w-full justify-between" type="submit" disabled={loading}>
+      <button className="btn-primary w-full" type="submit" disabled={loading}>
         {loading ? 'Bezig met versturen…' : callback ? 'Bel mij terug' : 'Afspraak aanvragen'}
-        <ArrowUpRight />
       </button>
       <p className="text-center">
         Wij gebruiken uw gegevens om contact op te nemen.{' '}

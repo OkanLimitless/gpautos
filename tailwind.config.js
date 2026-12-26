@@ -13,10 +13,10 @@ module.exports = {
         accent: '#DC2626',
       },
       fontFamily: {
-        sans: ['var(--font-inter)'],
-        inter: ['var(--font-inter)'],
-        heading: ['var(--font-outfit)'],
-        outfit: ['var(--font-outfit)'],
+        sans: ['var(--font-overpass)'],
+        inter: ['var(--font-overpass)'],
+        heading: ['var(--font-overpass)'],
+        outfit: ['var(--font-overpass)'],
       },
       borderRadius: {
         '2xl': '16px',

@@ -24,7 +24,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
 
 export default function FaqSection({
   items = HOME_FAQS,
-  title = 'Goed om te weten.',
+  title = 'Veelgestelde vragen',
 }: {
   items?: FaqItem[]
   title?: string
@@ -33,13 +33,12 @@ export default function FaqSection({
     <section id="faq" className="section">
       <div className="container faq-grid">
         <div>
-          <p className="eyebrow section-label">Veelgestelde vragen</p>
           <h2 className="section-heading">{title}</h2>
           <p className="section-lead">
-            Liever even overleggen? We denken graag met u mee.
+            Staat uw vraag er niet bij? Bel ons gerust.
           </p>
           <a href={`tel:${business.phone}`} className="text-link mt-4">
-            Bel ons gerust <span aria-hidden="true">↗</span>
+            06 155 30 641
           </a>
         </div>
         <FaqList items={items} />

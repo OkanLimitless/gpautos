@@ -35,7 +35,6 @@ export default function AppointmentPage() {
           </nav>
           <div className="booking-grid">
             <div className="booking-copy">
-              <p className="eyebrow section-label">GP Auto&apos;s · Lichtenvoorde</p>
               <h1>Afspraak aanvragen</h1>
               <p className="section-lead">
                 Wij nemen contact met u op om het werk en de datum te bespreken. Uw afspraak staat pas vast na onze bevestiging.

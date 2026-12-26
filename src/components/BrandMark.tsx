@@ -9,10 +9,10 @@ export default function BrandMark() {
       aria-label="GP Auto's — naar de homepage"
     >
       <span className="brand-symbol">
-        <Image src="/logo.png" alt="" width={110} height={110} priority />
+        <Image src="/logo-mark.png" alt="" width={148} height={84} priority />
       </span>
       <span className="brand-wordmark">
-        GP AUTO&apos;S<span>AUTOGARAGE</span>
+        GP Auto&apos;s
       </span>
     </Link>
   )

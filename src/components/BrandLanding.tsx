@@ -26,28 +26,18 @@ export default function BrandLanding({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHero
-        eyebrow={`${brand.name} specialist in Lichtenvoorde`}
-        title={
-          <>
-            Uw {brand.name}.<br />
-            <span className="text-soft">Ons specialisme.</span>
-          </>
-        }
+        title={`${brand.name} specialist in Lichtenvoorde`}
         description={`Van periodiek onderhoud tot die ene lastige storing. Bij GP Auto's krijgt uw ${brand.name} de aandacht van een onafhankelijke VAG-specialist. Met duidelijke uitleg en persoonlijk contact.`}
         image={slug === 'audi' ? '/images/werkplaats/monteur.webp' : '/images/werkplaats/interieurfilter.webp'}
         imageAlt={slug === 'audi' ? 'Monteur werkt aan een Audi' : 'Monteur controleert het interieurfilter'}
         breadcrumb={`${brand.name} specialist`}
-        caption={`VAG-SPECIALIST / ${brand.name.toUpperCase()}`}
       />
       <TrustBar />
       <section className="section detail-section">
         <div className="container detail-grid">
           <div>
-            <p className="eyebrow section-label">Ons specialisme</p>
             <h2>
-              De techniek kennen.
-              <br />
-              De tijd voor u nemen.
+              Wat we doen aan uw {brand.name}
             </h2>
             <p>{brand.description}</p>
           </div>
@@ -63,12 +53,11 @@ export default function BrandLanding({
       </section>
       <section className="section model-section">
         <div className="container">
-          <p className="eyebrow section-label">Modellen</p>
           <div className="section-intro">
-            <h2 className="section-heading">Uw model. Bekende techniek.</h2>
+            <h2 className="section-heading">Modellen die we onderhouden</h2>
             <p className="section-lead">
-              Geef uw kenteken en vraag door. Dan kijken we wat uw auto nodig
-              heeft.
+              Staat uw model er niet bij? Geef uw kenteken door, dan kijken we wat
+              we voor u kunnen doen.
             </p>
           </div>
           <div className="model-list" aria-label={`${brand.name} modellen`}>
@@ -82,13 +71,12 @@ export default function BrandLanding({
         <div className="container">
           <div className="section-intro">
             <div>
-              <p className="eyebrow section-label">Diensten</p>
               <h2 className="section-heading">
-                Aandacht voor uw {brand.name}.
+                Diensten voor uw {brand.name}
               </h2>
             </div>
           </div>
-          <ServiceCards items={services} />
+          <ServiceCards items={services.filter((s) => s.slug !== 'apk-keuring')} />
         </div>
       </section>
       <FaqSection items={faqs} />

@@ -17,13 +17,8 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/diensten/apk-keuring',
-        destination: '/',
-        permanent: true,
-      },
-      {
         source: '/kennisbank/apk-keuring-lichtenvoorde',
-        destination: '/kennisbank',
+        destination: '/diensten/apk-keuring',
         permanent: true,
       },
       {

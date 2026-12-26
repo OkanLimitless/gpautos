@@ -61,6 +61,14 @@ export default function PrivacyPolicy() {
               hebben wij een verwerkersovereenkomst gesloten.
             </p>
 
+            <h2>Kentekencheck</h2>
+            <p>
+              Vult u op de APK-pagina uw kenteken in, dan vraagt uw browser de
+              openbare voertuiggegevens op bij de RDW. De RDW ontvangt daarbij
+              het kenteken. Het kenteken blijft in uw browser staan om het
+              formulier in te vullen en verdwijnt als u het tabblad sluit.
+            </p>
+
             <h2>Uw rechten</h2>
             <p>
               U heeft de volgende rechten met betrekking tot uw
