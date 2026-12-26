@@ -97,7 +97,7 @@ export function buildAppointmentEmail(input: AppointmentEmailInput) {
 
   const title = isCallback ? 'Nieuw terugbelverzoek' : 'Nieuwe afspraakaanvraag'
   const nextStep = isCallback
-    ? 'Bel de klant terug om de werkzaamheden en een datum af te spreken.'
+    ? 'Bel de klant vandaag nog terug om de werkzaamheden en een datum af te spreken.'
     : 'Bevestig de gewenste datum bij de klant, of stel een andere datum voor.'
 
   const subject = [`${isCallback ? 'Terugbelverzoek' : 'Afspraakaanvraag'} – ${kenteken}`, workType, !isCallback ? date : '']

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { appointmentHref } from '@/lib/appointment'
 import { useServiceChoice } from './ServiceChoice'
 import BrandMark from './BrandMark'
-import { ArrowUpRight, Phone } from './Icons'
+import { Phone } from './Icons'
 import { business } from '@/lib/site-data'
 
 const navItems = [
@@ -98,7 +98,7 @@ export default function Navigation({ minimal }: { minimal: boolean }) {
             href={minimal ? '#afspraak' : bookingHref}
             className="btn-primary header-book"
           >
-            {minimal ? 'Bel mij terug' : 'Afspraak aanvragen'} <ArrowUpRight />
+            {minimal ? 'Bel mij terug' : <>Afspraak<span className="header-book-more"> aanvragen</span></>}
           </Link>
           {!minimal && (
             <button
@@ -125,11 +125,9 @@ export default function Navigation({ minimal }: { minimal: boolean }) {
           hidden={!open}
         >
           <nav aria-label="Mobiele navigatie">
-            {links.map(([label, href], index) => (
+            {links.map(([label, href]) => (
               <Link key={href} href={href} onClick={() => setOpen(false)}>
-                <span className="eyebrow">0{index + 1}</span>
                 {label}
-                <ArrowUpRight />
               </Link>
             ))}
             <Link
@@ -137,10 +135,9 @@ export default function Navigation({ minimal }: { minimal: boolean }) {
               className="mobile-book"
               onClick={() => setOpen(false)}
             >
-              Afspraak aanvragen <ArrowUpRight />
+              Afspraak aanvragen
             </Link>
           </nav>
-          <p className="eyebrow">LICHTENVOORDE · UITSLUITEND OP AFSPRAAK</p>
           <a href={`tel:${business.phone}`} className="mobile-phone">
             {business.phoneDisplay}
           </a>

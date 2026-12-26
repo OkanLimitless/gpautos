@@ -4,7 +4,6 @@ import { BookingLink, ServiceChoice } from './ServiceChoice'
 import Navigation from './Navigation'
 import MobileStickyCTA from './MobileStickyCTA'
 import BrandMark from './BrandMark'
-import { ArrowUpRight } from './Icons'
 import { business } from '@/lib/site-data'
 import { cities, services, vagBrands } from '@/lib/seo-data'
 
@@ -25,18 +24,17 @@ export default function Layout({
         <div className="container">
           <div className="footer-top">
             <BrandMark />
-            <p>Goed voor uw auto. Helder voor u.</p>
             <a
               href={business.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Instagram <ArrowUpRight />
+              Instagram
             </a>
           </div>
           <div className="footer-columns">
             <div>
-              <p className="eyebrow">DE WERKPLAATS</p>
+              <p className="eyebrow">De werkplaats</p>
               <address>
                 {business.address.streetAddress}
                 <br />
@@ -46,12 +44,11 @@ export default function Layout({
               <a href={business.whatsappUrl}>WhatsApp</a>
               <a href={`mailto:${business.email}`}>{business.email}</a>
               <span className="footer-note">
-                <span className="status-dot" />
                 Uitsluitend op afspraak
               </span>
             </div>
             <div>
-              <p className="eyebrow">DIENSTEN</p>
+              <p className="eyebrow">Diensten</p>
               {services.map((s) => (
                 <Link href={`/diensten/${s.slug}`} key={s.slug}>
                   {s.name}
@@ -59,16 +56,16 @@ export default function Layout({
               ))}
             </div>
             <div>
-              <p className="eyebrow">UW MERK</p>
+              <p className="eyebrow">Uw merk</p>
               {vagBrands.map((b) => (
                 <Link href={`/${b.slug}-specialist`} key={b.slug}>
                   {b.name} specialist
                 </Link>
               ))}
-              <BookingLink>Cupra — neem contact op</BookingLink>
+              <BookingLink>Cupra: neem contact op</BookingLink>
             </div>
             <div>
-              <p className="eyebrow">HANDIG OM TE WETEN</p>
+              <p className="eyebrow">Handig om te weten</p>
               <BookingLink>Afspraak aanvragen</BookingLink>
               <Link href="/kennisbank">Kennisbank</Link>
               <Link href="/#faq">Veelgestelde vragen</Link>
@@ -77,13 +74,13 @@ export default function Layout({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Route naar GP Auto&apos;s ↗
+                Route naar GP Auto&apos;s
               </a>
               <Link href="/privacyverklaring">Privacyverklaring</Link>
             </div>
           </div>
           <div className="footer-region">
-            <span>THUIS IN DE ACHTERHOEK</span>
+            <span>Voor de Achterhoek</span>
             {cities.map((c) => (
               <Link key={c.slug} href={`/regio/${c.slug}`}>
                 {c.name}
@@ -92,8 +89,8 @@ export default function Layout({
           </div>
           <div className="footer-bottom">
             <p>© {new Date().getFullYear()} GP Auto&apos;s</p>
-            <p>Onafhankelijke garage · RDW erkend</p>
-            <a href="#hoofdinhoud">Terug naar boven ↑</a>
+            <p>Onafhankelijke, RDW erkende garage</p>
+            <a href="#hoofdinhoud">Terug naar boven</a>
           </div>
         </div>
       </footer>

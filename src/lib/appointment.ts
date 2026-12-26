@@ -1,5 +1,6 @@
 export const serviceTypes: Record<string, string> = {
   'onderhoud-service': 'Onderhoud',
+  'apk-keuring': 'APK',
   'diagnose-storing': 'Diagnose',
   'remmen-wielophanging': 'Remmen',
   'software-chiptuning': 'Coderen',
@@ -45,7 +46,7 @@ export function validateRequest(fields: RequestFields, callback: boolean) {
   }
   if ((!callback && !name) || name.length > 100) errors.name = 'Vul uw naam in (maximaal 100 tekens).'
   if (!callback) {
-    if (email.length > 254 || !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]+$/.test(email)) {
+    if (email && (email.length > 254 || !/^[^\s@<>,;:"]+@[^\s@<>,;:"]+\.[^\s@<>,;:"]+$/.test(email))) {
       errors.email = 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.nl.'
     }
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < tomorrow() ||
@@ -53,8 +54,8 @@ export function validateRequest(fields: RequestFields, callback: boolean) {
       errors.date = 'Kies een geldige voorkeursdatum vanaf morgen.'
     }
   }
-  if ((!callback && !description) || description.length > 3000) {
-    errors.description = 'Beschrijf kort wat u wilt laten doen (maximaal 3000 tekens).'
+  if (description.length > 3000) {
+    errors.description = 'Houd uw toelichting korter dan 3000 tekens.'
   }
   return errors
 }

@@ -8,11 +8,7 @@ export default function BrandsSection() {
       className="brand-strip container"
       aria-label="Onze specialisaties"
     >
-      <p className="eyebrow">
-        VIJF MERKEN.
-        <br />
-        ÉÉN SPECIALISME.
-      </p>
+      <p className="eyebrow">Onze specialisatie</p>
       <div className="brand-list">
         {vagBrands.map((b) => (
           <Link
@@ -29,7 +25,7 @@ export default function BrandsSection() {
           className="brand-name brand-cupra"
           aria-label="Afspraak voor uw Cupra"
         >
-          CUPRA
+          Cupra
         </Link>
       </div>
     </section>

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { business } from '@/lib/site-data'
-import { ArrowUpRight, Phone } from './Icons'
+import { Phone } from './Icons'
 
 export default function MobileStickyCTA() {
   const path = usePathname()
@@ -38,7 +38,7 @@ export default function MobileStickyCTA() {
       <a href={`tel:${business.phone}`}>
         <Phone /> Bel direct
       </a>
-      <a href={business.whatsappUrl}>WhatsApp <ArrowUpRight /></a>
+      <a href={business.whatsappUrl}>WhatsApp</a>
     </div>
   )
 }

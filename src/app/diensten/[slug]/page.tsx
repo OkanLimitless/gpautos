@@ -6,6 +6,7 @@ import FaqSection from '@/components/FaqSection'
 import ContactSection from '@/components/ContactSection'
 import TrustBar from '@/components/TrustBar'
 import { serviceTypes } from '@/lib/appointment'
+import KentekenCheck from '@/components/KentekenCheck'
 import { serviceVisuals } from '@/lib/landing-data'
 import { services, getServiceBySlug } from '@/lib/seo-data'
 import {
@@ -124,24 +125,29 @@ export default function ServicePage({ params }: ServicePageProps) {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHero
-        eyebrow={`${service.name} in Lichtenvoorde`}
-        title={visual.headline}
+        title={`${service.name} in Lichtenvoorde`}
         description={visual.detail}
         image={visual.image}
         imageAlt={visual.alt}
         breadcrumb={service.name}
       />
       <TrustBar />
+      {service.slug === 'apk-keuring' && (
+        <section className="section detail-section">
+          <div className="container detail-grid">
+            <div>
+              <h2>Wanneer verloopt uw APK?</h2>
+              <p>Vul uw kenteken in, dan halen we de datum op bij de RDW.</p>
+            </div>
+            <KentekenCheck />
+          </div>
+        </section>
+      )}
       <section className="section detail-section">
         <div className="container detail-grid">
           <div>
-            <p className="eyebrow section-label">
-              Wanneer is deze dienst nodig?
-            </p>
             <h2>
-              Dan kijken we graag
-              <br />
-              met u mee.
+              Wanneer u bij ons terechtkunt
             </h2>
             <p>{service.intro}</p>
           </div>
@@ -151,11 +157,8 @@ export default function ServicePage({ params }: ServicePageProps) {
       <section className="section bg-[var(--bg-alt)]">
         <div className="container detail-grid">
           <div>
-            <p className="eyebrow section-label">Onze aanpak</p>
             <h2>
-              Weten wat nodig is.
-              <br />
-              Doen wat is afgesproken.
+              Zo pakken we het aan
             </h2>
             <p>{service.longDescription}</p>
           </div>
@@ -170,11 +173,10 @@ export default function ServicePage({ params }: ServicePageProps) {
         <div className="container">
           <div className="section-intro">
             <div>
-              <p className="eyebrow section-label">Gerelateerde diensten</p>
-              <h2 className="section-heading">Meer voor uw auto.</h2>
+              <h2 className="section-heading">Andere werkzaamheden</h2>
             </div>
             <p className="section-lead">
-              Deze werkzaamheden kunnen goed aansluiten bij uw bezoek.
+              Vaak handig om in één bezoek te combineren.
             </p>
           </div>
           <ServiceCards items={relatedServices} />

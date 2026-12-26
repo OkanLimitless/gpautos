@@ -1,6 +1,6 @@
 # GP Auto's
 
-> GP Auto's is an autogarage in Lichtenvoorde, Gelderland, Netherlands, serving the Achterhoek region with maintenance, diagnosis, repair, brakes, suspension work and VAG-COM/VCDS coding for Audi, Volkswagen, SEAT, Skoda and Cupra.
+> GP Auto's is an autogarage in Lichtenvoorde, Gelderland, Netherlands, serving the Achterhoek region with APK (periodic vehicle inspection), maintenance, diagnosis, repair, brakes, suspension work and VAG-COM/VCDS coding for Audi, Volkswagen, SEAT, Skoda and Cupra.
 
 ## Core Facts
 
@@ -13,11 +13,13 @@
 - Official Google Business Profile: https://www.google.com/maps?cid=9334292203983253296
 - Service area: Lichtenvoorde, Oost Gelre, Achterhoek, Groenlo, Aalten, Winterswijk, Eibergen, Borculo, Doetinchem, Varsseveld and Zelhem
 - Brands serviced: Audi, Volkswagen, SEAT, Skoda and Cupra
-- Visit model: by appointment
+- Visit model: by appointment, no fixed opening hours
+- Team: Joost and Oktay
 
 ## Primary Services
 
 - Onderhoud & Service: https://gpautos.nl/diensten/onderhoud-service
+- APK-keuring: https://gpautos.nl/diensten/apk-keuring
 - Diagnose & Storing: https://gpautos.nl/diensten/diagnose-storing
 - Remmen & Wielophanging: https://gpautos.nl/diensten/remmen-wielophanging
 - Coderen: https://gpautos.nl/diensten/software-chiptuning

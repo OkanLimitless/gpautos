@@ -3,7 +3,6 @@ import Link from 'next/link'
 import Layout from '@/components/Layout'
 import FaqSection from '@/components/FaqSection'
 import { ServiceCards } from '@/components/LandingSections'
-import { ArrowUpRight } from '@/components/Icons'
 import { notFound } from 'next/navigation'
 import { blogPosts, getBlogPostBySlug, type BlogBlock } from '@/lib/blog-data'
 import { getServiceBySlug, type Service as SeoService } from '@/lib/seo-data'
@@ -170,13 +169,10 @@ export default function KnowledgeArticlePage({
             <span aria-current="page">Artikel</span>
           </nav>
           <div className="max-w-4xl">
-            <p className="eyebrow section-label">
-              Kennisbank · {post.readingTime}
-            </p>
             <h1>{post.title}</h1>
             <p className="section-lead">{post.excerpt}</p>
-            <p className="mt-6 text-xs text-[var(--text-secondary)]">
-              GP Auto&apos;s · Bijgewerkt op{' '}
+            <p className="mt-6 text-[var(--text-secondary)]">
+              Bijgewerkt op{' '}
               <time dateTime={post.updatedAt}>
                 {formatDate(post.updatedAt)}
               </time>
@@ -198,7 +194,7 @@ export default function KnowledgeArticlePage({
               door. We denken met u mee.
             </p>
             <Link href="/afspraak" className="btn-primary">
-              Afspraak aanvragen <ArrowUpRight />
+              Afspraak aanvragen
             </Link>
             <a href={`tel:${business.phone}`} className="text-link mt-3">
               Of bel {business.phoneDisplay}
@@ -210,21 +206,20 @@ export default function KnowledgeArticlePage({
       <section className="section bg-[var(--bg-alt)]">
         <div className="container">
           <div className="section-intro">
-            <h2 className="section-heading">Passende diensten.</h2>
+            <h2 className="section-heading">Passende diensten</h2>
           </div>
           <ServiceCards items={relatedServices} />
         </div>
       </section>
       <section className="section-tight">
-        <div className="container">
-          <p className="eyebrow mb-4 section-label">Verder lezen</p>
+        <div className="container article-links">
           {relatedArticles.map((related) => (
             <Link
               className="text-link"
               href={`/kennisbank/${related.slug}`}
               key={related.slug}
             >
-              {related.title} <ArrowUpRight />
+              {related.title}
             </Link>
           ))}
         </div>

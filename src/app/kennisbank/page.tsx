@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import Layout from '@/components/Layout'
-import { ArrowUpRight } from '@/components/Icons'
 import { PageHero, ServiceCards } from '@/components/LandingSections'
 import { blogPosts } from '@/lib/blog-data'
 import { services } from '@/lib/seo-data'
@@ -55,14 +54,7 @@ export default function KnowledgeBasePage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <PageHero
-        eyebrow="Kennisbank"
-        title={
-          <>
-            Meer weten.
-            <br />
-            <span className="text-soft">Beter begrijpen.</span>
-          </>
-        }
+        title="Uitleg over onderhoud en storingen"
         description="Praktische uitleg over onderhoud en storingen. Zodat u weet waar u op kunt letten en met een duidelijk verhaal naar de garage gaat."
         image="/images/werkplaats/interieurfilter.webp"
         imageAlt="Monteur controleert het interieurfilter van een Volkswagen"
@@ -70,20 +62,16 @@ export default function KnowledgeBasePage() {
       />
       <section className="section detail-section">
         <div className="container">
-          <p className="eyebrow mb-6 section-label">Artikelen</p>
           <div className="knowledge-grid">
-            {blogPosts.map((post, i) => (
+            {blogPosts.map((post) => (
               <article key={post.slug} className="knowledge-card">
-                <div className="eyebrow">
-                  <span>0{i + 1} / ADVIES</span>
-                  <span>{post.readingTime}</span>
-                </div>
                 <h2>
                   <Link href={`/kennisbank/${post.slug}`}>{post.title}</Link>
                 </h2>
                 <p>{post.excerpt}</p>
+                <p className="knowledge-time">{post.readingTime}</p>
                 <Link href={`/kennisbank/${post.slug}`} className="text-link">
-                  Lees het artikel <ArrowUpRight />
+                  Lees het artikel
                 </Link>
               </article>
             ))}
@@ -94,8 +82,7 @@ export default function KnowledgeBasePage() {
         <div className="container">
           <div className="section-intro">
             <div>
-              <p className="eyebrow section-label">Onze diensten</p>
-              <h2 className="section-heading">We helpen u verder.</h2>
+              <h2 className="section-heading">Onze diensten</h2>
             </div>
           </div>
           <ServiceCards items={featuredServices} />

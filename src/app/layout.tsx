@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter, Outfit } from 'next/font/google'
+import { Overpass } from 'next/font/google'
 import './globals.css'
-import Script from 'next/script'
 import {
   business,
   graphStructuredData,
@@ -11,8 +10,8 @@ import {
   websiteStructuredData,
 } from '@/lib/site-data'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit' })
+/* Overpass is drawn after road sign lettering. */
+const overpass = Overpass({ subsets: ['latin', 'latin-ext'], variable: '--font-overpass' })
 export const metadata: Metadata = {
   title: "GP Auto's – Autogarage in Lichtenvoorde",
   description: business.description,
@@ -94,46 +93,13 @@ export default function RootLayout({
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#F6F5F1" />
-        {/* Keep local development and form checks out of live conversion reporting. */}
-        {process.env.NODE_ENV === 'production' && !process.env.GP_LOCAL_SMTP_PORT && (
-          <>
-            <Script
-              src="https://www.googletagmanager.com/gtag/js?id=AW-697295426"
-              strategy="afterInteractive"
-            />
-            <Script id="gtag-init" strategy="afterInteractive">
-              {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);} 
-            gtag('js', new Date());
-            gtag('config', 'AW-697295426');
-          `}
-            </Script>
-            <Script id="gtag-conversion" strategy="afterInteractive">
-              {`
-            function gtag_report_conversion(url) {
-              var callback = function () {
-                if (typeof(url) != 'undefined') {
-                  window.location = url;
-                }
-              };
-              gtag('event', 'conversion', {
-                  'send_to': 'AW-697295426/H2cDCNC_pfEaEMLEv8wC',
-                  'event_callback': callback
-              });
-              return false;
-            }
-          `}
-            </Script>
-          </>
-        )}
+        <meta name="theme-color" content="#ffffff" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} ${outfit.variable}`}>
+      <body className={overpass.variable}>
         {children}
       </body>
     </html>

@@ -16,21 +16,6 @@ export function Arrow({ className = '', ...props }: Props) {
     </svg>
   )
 }
-export function ArrowUpRight({ className = '', ...props }: Props) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      className={`icon ${className}`}
-      aria-hidden="true"
-      {...props}
-    >
-      <path d="M5 19 19 5M5 5h14v14" />
-    </svg>
-  )
-}
 export function Check({ className = '', ...props }: Props) {
   return (
     <svg

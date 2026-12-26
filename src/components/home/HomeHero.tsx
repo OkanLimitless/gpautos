@@ -1,35 +1,33 @@
 import Image from 'next/image'
-import { BookingLink } from '../ServiceChoice'
+import Link from 'next/link'
 import { business } from '@/lib/site-data'
 
 export default function HomeHero() {
   return (
-    <section id="hero" className="lp-hero" aria-labelledby="hero-title">
-      <div className="lp-hero-media" aria-hidden="true">
-        <Image src="/images/werkplaats/monteur.webp" alt="" fill priority sizes="(min-width: 1024px) 72vw, (max-width: 639px) 150vw, 100vw" />
-      </div>
-
-      <div className="lp-wrap lp-hero-inner">
-        <p className="lp-mono lp-hero-kicker">GP Auto&apos;s · Lichtenvoorde</p>
-
-        <h1 id="hero-title" className="lp-hero-title">
-          <span className="lp-line"><span>Autogarage</span></span>
-          <span className="lp-line"><span>in Lichtenvoorde</span></span>
-        </h1>
-
-        <p className="lp-hero-sub">Onderhoud, diagnose en reparatie. Alle merken welkom. Specialist in de Volkswagen-groep.</p>
-
-        <div className="lp-hero-actions">
-          <BookingLink className="lp-btn lp-btn-primary">Afspraak aanvragen</BookingLink>
-          <a href={`tel:${business.phone}`} className="lp-btn lp-btn-ghost">Bel 06 155 30 641</a>
-          <a href={business.whatsappUrl} className="lp-btn lp-btn-ghost">WhatsApp</a>
+    <section id="hero" className="hero" aria-labelledby="hero-title">
+      <div className="wrap">
+        <div className="hero-head">
+          <h1 id="hero-title">Autogarage in Lichtenvoorde</h1>
+          <div>
+            <p>APK, onderhoud, diagnose en reparatie. Alle merken welkom. Specialist in de Volkswagen-groep.</p>
+            <a href="#reviews">
+              {business.googleRating.toFixed(1).replace('.', ',')} op Google uit {business.googleReviewCount} reviews
+            </a>
+          </div>
         </div>
-
-        <ul className="lp-mono lp-hero-facts">
-          <li>RDW erkend bedrijf</li>
-          <li>Uitsluitend op afspraak</li>
-          <li>{business.address.streetAddress}, {business.address.locality}</li>
-        </ul>
+        <div className="hero-cta">
+          <Link href="/afspraak">Afspraak aanvragen</Link>
+          <a href={`tel:${business.phone}`}>Bel 06 155 30 641</a>
+        </div>
+      </div>
+      <div className="hero-photo">
+        <Image
+          src="/images/werkplaats/monteur.webp"
+          alt="Monteur van GP Auto's werkt onder de motorkap van een Audi"
+          fill
+          priority
+          sizes="(max-width: 639px) 480px, 100vw"
+        />
       </div>
     </section>
   )

@@ -16,7 +16,7 @@ export default function TrustBar() {
         Eerst overleg, dan aan het werk
       </span>
       <span className="trust-appointment">
-        Uitsluitend op afspraak <span className="status-dot" />
+        Uitsluitend op afspraak
       </span>
     </div>
   )

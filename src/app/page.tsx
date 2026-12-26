@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
-import { Archivo, JetBrains_Mono } from 'next/font/google'
 import Layout from '@/components/Layout'
 import './landing.css'
-import RevealObserver from '@/components/home/RevealObserver'
 import HomeHero from '@/components/home/HomeHero'
 import HomeServices from '@/components/home/HomeServices'
 import HomeAbout from '@/components/home/HomeAbout'
+import HomeReviews from '@/components/home/HomeReviews'
+import HomeProcess from '@/components/home/HomeProcess'
 import { FaqList } from '@/components/FaqSection'
 import { featuredFaqs } from '@/lib/home-data'
 import HomeContact from '@/components/home/HomeContact'
@@ -18,9 +18,6 @@ import {
   webpageStructuredData,
 } from '@/lib/site-data'
 
-const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', axes: ['wdth'] })
-const mono = JetBrains_Mono({ preload: false, subsets: ['latin', 'latin-ext'], variable: '--font-mono' })
-
 const TITLE = "Autogarage Lichtenvoorde | GP Auto's"
 const DESCRIPTION = business.description
 export const metadata: Metadata = {
@@ -30,6 +27,7 @@ export const metadata: Metadata = {
     'autogarage Lichtenvoorde',
     'garage Lichtenvoorde',
     'onderhoud Lichtenvoorde',
+    'APK Lichtenvoorde',
     'diagnose Achterhoek',
     'autogarage alle merken Lichtenvoorde',
     'coderen VCDS Achterhoek',
@@ -65,14 +63,15 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
-      <div className={`lp ${archivo.variable} ${mono.variable}`}>
-        <RevealObserver />
+      <div className="home">
         <HomeHero />
         <HomeServices />
         <HomeAbout />
-        <section id="faq" className="lp-section" aria-labelledby="faq-title">
-          <div className="lp-wrap faq-grid">
-            <h2 id="faq-title" className="lp-h2">Veelgestelde vragen</h2>
+        <HomeReviews />
+        <HomeProcess />
+        <section id="faq" className="questions" aria-labelledby="faq-title">
+          <div className="wrap">
+            <h2 id="faq-title">Veelgestelde vragen</h2>
             <FaqList items={featuredFaqs} />
           </div>
         </section>

@@ -366,6 +366,40 @@ export const services: Service[] = [
         relatedServiceSlugs: ['diagnose-storing', 'software-chiptuning', 'remmen-wielophanging'],
     },
     {
+        slug: 'apk-keuring',
+        name: 'APK-keuring',
+        shortDescription: 'APK op afspraak, met duidelijke uitleg over de uitslag',
+        longDescription: 'De APK controleert of uw auto veilig en milieuverantwoord de weg op kan. Komt er iets uit de keuring, dan leggen we uit wat er nodig is en overleggen we voordat we iets repareren.',
+        metaDescription: "APK-keuring in Lichtenvoorde op afspraak bij GP Auto's. Alle merken welkom. Duidelijke uitleg over de uitslag en overleg voordat we iets repareren.",
+        icon: '✅',
+        intro: 'Vanaf twee maanden voor de vervaldatum kunt u laten keuren zonder dat die datum verschuift. Zo hoeft u niet tot het laatste moment te wachten.',
+        idealFor: [
+            'Uw APK verloopt binnenkort.',
+            'U wilt de APK combineren met een onderhoudsbeurt.',
+            'U wilt weten waar u aan toe bent voordat er iets wordt gerepareerd.',
+        ],
+        checklist: [
+            'Remmen, wielophanging, schokdempers en stuurinrichting.',
+            'Banden, verlichting en carrosserie.',
+            'Uitstoot, kilometerstand en voertuiggegevens.',
+        ],
+        faqs: [
+            {
+                question: 'Hoe vroeg kan ik de APK laten doen?',
+                answer: 'Vanaf twee maanden voor de vervaldatum. De oude vervaldatum blijft dan het uitgangspunt voor de nieuwe, dus u verliest geen tijd.',
+            },
+            {
+                question: 'Hoe vaak moet mijn auto APK gekeurd worden?',
+                answer: 'Een benzineauto of elektrische auto moet voor het eerst na vier jaar, daarna twee keer om de twee jaar en vanaf acht jaar elk jaar. Een auto op diesel of gas moet voor het eerst na drie jaar en daarna elk jaar. Voor auto\'s van 30 jaar en ouder gelden andere termijnen.',
+            },
+            {
+                question: 'Kan ik de APK combineren met onderhoud?',
+                answer: 'Ja. Geef het door bij uw aanvraag, dan houden we er rekening mee in de planning.',
+            },
+        ],
+        relatedServiceSlugs: ['onderhoud-service', 'remmen-wielophanging', 'diagnose-storing'],
+    },
+    {
         slug: 'diagnose-storing',
         name: 'Diagnose & Storing',
         shortDescription: 'Accurate storingsdiagnose met merkspecifieke apparatuur',
